@@ -352,7 +352,7 @@ function dfs2(cp, ep, sp, depthLeft, prevFace, prevAxis) {
     path2.pop();
     if (stopped) return false;
   }
-  if (!stopped && phase2Cache.size < 3000000) phase2Cache.set(key, Math.max(cached || 0, depthLeft));
+  if (!stopped && phase2Cache.size < 120000) phase2Cache.set(key, Math.max(cached || 0, depthLeft));
   return false;
 }
 
@@ -430,11 +430,13 @@ function dfsBounded(twist, flip, slice, g, B1, prevFace, prevAxis) {
     path1.pop();
     if (stopped) return found;
   }
-  if (!found && !stopped && noG1Cache.size < 3000000) noG1Cache.set(key, Math.max(cached || 0, r));
+  if (!found && !stopped && noG1Cache.size < 120000) noG1Cache.set(key, Math.max(cached || 0, r));
   return found;
 }
 
 function solve(state, budget) {
+  noG1Cache.clear();
+  phase2Cache.clear();
   initState = state;
   nodeBudget = budget;
   best = Infinity;
